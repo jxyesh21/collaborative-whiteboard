@@ -1,0 +1,15 @@
+
+# React
+whiteboard-frontend/node_modules/
+whiteboard-frontend/dist/
+whiteboard-frontend/.env
+
+# Spring Boot
+collaborative-without-backend/target/
+
+# IDE
+.idea/
+*.iml
+
+# Environment files
+.env
