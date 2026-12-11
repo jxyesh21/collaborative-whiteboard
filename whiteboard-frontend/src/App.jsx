@@ -15,16 +15,23 @@ function App() {
    const [showEmojiDialog, setShowEmojiDialog] = useState(false);
 
 
-  useEffect(() => {
-    const client = new Client({
-      brokerURL: 'ws://localhost:5173/ws',
-      connectHeaders: {},
-      reconnectDelay: 5000,
-      heartbeatIncoming: 4000,
-      heartbeatOutgoing: 4000,
-      webSocketFactory: () => new SockJS('http://localhost:5173/ws'),
-      onWebSocketError: (error) => console.error('WebSocket error:', error),
-    });
+  
+useEffect(() => {
+  const client = new Client({
+    connectHeaders: {},
+    reconnectDelay: 5000,
+    heartbeatIncoming: 4000,
+    heartbeatOutgoing: 4000,
+
+    webSocketFactory: () =>
+      new SockJS(`${import.meta.env.VITE_BACKEND_URL}/ws`),
+
+    onWebSocketError: (error) =>
+      console.error('WebSocket error:', error),
+  });
+
+  // Keep your existing client activation and cleanup code here
+
 
   client.onConnect = (frame) => {
   console.log('Connected to server: ', frame);
